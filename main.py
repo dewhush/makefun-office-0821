@@ -6,6 +6,8 @@ LINE = "I asked IT for a quieter keyboard. Now I hear four conversations, none o
 
 
 def main() -> None:
+    assert 1 <= len(LINE) <= 280
+    assert "\n" not in LINE and "\r" not in LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
